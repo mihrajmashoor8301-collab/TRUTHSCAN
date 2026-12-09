@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3F8F6"/>
+      <stop offset="100%" stop-color="#E6EFEB"/>
+    </linearGradient>
+    <linearGradient id="film" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6A9A8C"/>
+      <stop offset="100%" stop-color="#456D62"/>
+    </linearGradient>
+    <filter id="s" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#22333B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="18" y="18" width="204" height="124" rx="14" fill="url(#bg)" stroke="#D5E2DC" stroke-width="1.5"/>
+  <g filter="url(#s)">
+    <rect x="44" y="44" width="152" height="78" rx="10" fill="url(#film)"/>
+    <rect x="44" y="44" width="152" height="78" rx="10" fill="none" stroke="#D7E7E1" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- sprocket holes -->
+    <g fill="#E8F0ED" opacity="0.9">
+      <rect x="52" y="50" width="10" height="7" rx="1.5"/><rect x="68" y="50" width="10" height="7" rx="1.5"/>
+      <rect x="84" y="50" width="10" height="7" rx="1.5"/><rect x="100" y="50" width="10" height="7" rx="1.5"/>
+      <rect x="116" y="50" width="10" height="7" rx="1.5"/><rect x="132" y="50" width="10" height="7" rx="1.5"/>
+      <rect x="148" y="50" width="10" height="7" rx="1.5"/><rect x="164" y="50" width="10" height="7" rx="1.5"/><rect x="178" y="50" width="10" height="7" rx="1.5"/>
+      <rect x="52" y="109" width="10" height="7" rx="1.5"/><rect x="68" y="109" width="10" height="7" rx="1.5"/>
+      <rect x="84" y="109" width="10" height="7" rx="1.5"/><rect x="100" y="109" width="10" height="7" rx="1.5"/>
+      <rect x="116" y="109" width="10" height="7" rx="1.5"/><rect x="132" y="109" width="10" height="7" rx="1.5"/>
+      <rect x="148" y="109" width="10" height="7" rx="1.5"/><rect x="164" y="109" width="10" height="7" rx="1.5"/><rect x="178" y="109" width="10" height="7" rx="1.5"/>
+    </g>
+    <!-- frame area -->
+    <rect x="66" y="63" width="108" height="40" rx="4" fill="#2F4F47" opacity="0.35"/>
+    <polygon points="110,72 110,94 132,83" fill="#F4F8F7"/>
+  </g>
+  <!-- scan brackets -->
+  <path d="M58 72 L58 64 L66 64" fill="none" stroke="#C7A17A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M174 72 L174 64 L166 64" fill="none" stroke="#C7A17A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M58 94 L58 102 L66 102" fill="none" stroke="#C7A17A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M174 94 L174 102 L166 102" fill="none" stroke="#C7A17A" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" width="420" height="110" role="img" aria-label="TRUTHSCAN AI logo">
+  <defs>
+    <linearGradient id="shieldBody" x1="0%" y1="0%" x2="30%" y2="100%">
+      <stop offset="0%" stop-color="#7FAF9F"/>
+      <stop offset="45%" stop-color="#5E8B7E"/>
+      <stop offset="100%" stop-color="#3F665B"/>
+    </linearGradient>
+    <linearGradient id="shieldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7E7E1"/>
+      <stop offset="100%" stop-color="#7A9A8F"/>
+    </linearGradient>
+    <linearGradient id="shieldInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6A9A8C" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2F4F47" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2C79F"/>
+      <stop offset="50%" stop-color="#C7A17A"/>
+      <stop offset="100%" stop-color="#A77E57"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EAF6F2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#EAF6F2" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#EAF6F2" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#22333B" flood-opacity="0.28"/>
+    </filter>
+    <filter id="innerGlow" x="-10%" y="-10%" width="130%" height="140%">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="arithmetic" k2="1" k3="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Shield -->
+  <g filter="url(#softShadow)">
+    <path d="M52 14 L78 4 L104 14 L104 48 Q104 78 78 94 Q52 78 52 48 Z" fill="url(#shieldBody)"/>
+    <path d="M52 14 L78 4 L104 14 L104 48 Q104 78 78 94 Q52 78 52 48 Z" fill="none" stroke="url(#shieldEdge)" stroke-width="2.2"/>
+    <path d="M58 20 L78 12 L98 20 L98 48 Q98 72 78 85 Q58 72 58 48 Z" fill="url(#shieldInner)" stroke="#DCEAE5" stroke-opacity="0.35" stroke-width="1"/>
+    <!-- subtle highlight -->
+    <path d="M60 22 L78 14 L78 44 L60 44 Z" fill="#FFFFFF" opacity="0.07"/>
+    <!-- scan line -->
+    <rect x="60" y="38" width="36" height="10" rx="2" fill="url(#scan)" opacity="0.7"/>
+    <line x1="62" y1="43" x2="94" y2="43" stroke="#EAF6F2" stroke-width="1.2" opacity="0.9"/>
+    <!-- checkmark -->
+    <path d="M68 48 L76 57 L90 36" stroke="#FFFFFF" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 48 L76 57 L90 36" stroke="#DCEFE8" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <!-- corner rivets -->
+    <circle cx="78" cy="12" r="1.8" fill="#DCEAE5" opacity="0.8"/>
+    <circle cx="58" cy="49" r="1.4" fill="#DCEAE5" opacity="0.45"/>
+    <circle cx="98" cy="49" r="1.4" fill="#DCEAE5" opacity="0.45"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="124" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#22333B" letter-spacing="0.5">TRUTH</text>
+  <text x="278" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#4F7F72" letter-spacing="0.5">SCAN</text>
+
+  <!-- AI badge -->
+  <g filter="url(#softShadow)">
+    <rect x="365" y="22" width="46" height="30" rx="7" fill="url(#gold)"/>
+    <rect x="365.8" y="22.8" width="44.4" height="28.4" rx="6.3" fill="none" stroke="#F2E2C8" stroke-opacity="0.7"/>
+    <text x="375" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">AI</text>
+  </g>
+
+  <!-- Tagline -->
+  <text x="126" y="78" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6A7F79" letter-spacing="4">SEE IT. SCAN IT. VERIFY IT.</text>
+  <!-- underline accent -->
+  <rect x="126" y="86" width="150" height="3" rx="1.5" fill="url(#gold)" opacity="0.85"/>
+  <rect x="282" y="86" width="54" height="3" rx="1.5" fill="#5E8B7E" opacity="0.45"/>
+</svg>

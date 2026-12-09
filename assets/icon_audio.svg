@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3F8F6"/>
+      <stop offset="100%" stop-color="#E6EFEB"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8FB7A8"/>
+      <stop offset="50%" stop-color="#5E8B7E"/>
+      <stop offset="100%" stop-color="#4A7368"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D8C2A6"/>
+      <stop offset="100%" stop-color="#C7A17A"/>
+    </linearGradient>
+    <filter id="s" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#22333B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="18" y="18" width="204" height="124" rx="14" fill="url(#bg)" stroke="#D5E2DC" stroke-width="1.5"/>
+  <g filter="url(#s)">
+    <rect x="40" y="42" width="160" height="82" rx="10" fill="#FFFFFF" stroke="#D2DDD8" stroke-width="1.5"/>
+    <line x1="56" y1="83" x2="184" y2="83" stroke="#DCE7E2" stroke-width="1"/>
+    <!-- waveform bars -->
+    <g fill="url(#wave)">
+      <rect x="62" y="73" width="5" height="20" rx="2.5"/>
+      <rect x="72" y="64" width="5" height="38" rx="2.5"/>
+      <rect x="82" y="56" width="5" height="54" rx="2.5"/>
+      <rect x="92" y="62" width="5" height="42" rx="2.5"/>
+      <rect x="102" y="50" width="5" height="66" rx="2.5"/>
+      <rect x="112" y="58" width="5" height="50" rx="2.5"/>
+      <rect x="122" y="46" width="5" height="74" rx="2.5"/>
+      <rect x="132" y="56" width="5" height="54" rx="2.5"/>
+      <rect x="142" y="64" width="5" height="38" rx="2.5"/>
+      <rect x="152" y="54" width="5" height="58" rx="2.5"/>
+      <rect x="162" y="66" width="5" height="34" rx="2.5"/>
+      <rect x="172" y="74" width="5" height="18" rx="2.5"/>
+    </g>
+    <!-- accent overlay line -->
+    <path d="M58 96 C78 96, 86 70, 104 70 S130 100, 150 86 S170 76, 182 80" fill="none" stroke="url(#wave2)" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

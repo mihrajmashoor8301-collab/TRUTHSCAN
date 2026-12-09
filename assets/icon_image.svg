@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3F8F6"/>
+      <stop offset="100%" stop-color="#E6EFEB"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7FAF9F"/>
+      <stop offset="100%" stop-color="#4F7F72"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8FB7A8"/>
+      <stop offset="100%" stop-color="#5E8B7E"/>
+    </linearGradient>
+    <filter id="s" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#22333B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="18" y="18" width="204" height="124" rx="14" fill="url(#bg)" stroke="#D5E2DC" stroke-width="1.5"/>
+  <g filter="url(#s)">
+    <rect x="52" y="38" width="136" height="88" rx="8" fill="#FFFFFF" stroke="url(#frame)" stroke-width="2.5"/>
+    <rect x="60" y="46" width="120" height="64" rx="3" fill="#EDF5F2"/>
+    <circle cx="150" cy="60" r="10" fill="#DCEADF"/>
+    <path d="M60 102 L95 72 L118 90 L138 66 L180 102 Z" fill="url(#mountain)" opacity="0.9"/>
+    <path d="M60 102 L95 72 L108 83 L60 102 Z" fill="#FFFFFF" opacity="0.18"/>
+    <rect x="52" y="38" width="136" height="88" rx="8" fill="none" stroke="#DCEAE5" stroke-width="1" opacity="0.8"/>
+  </g>
+  <!-- magnifier -->
+  <circle cx="160" cy="108" r="18" fill="#FFFFFF" stroke="#5E8B7E" stroke-width="3"/>
+  <circle cx="160" cy="108" r="12" fill="none" stroke="#A9C7BC" stroke-width="1.5"/>
+  <line x1="173" y1="121" x2="186" y2="134" stroke="#5E8B7E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M153 108 L158 113 L167 101" fill="none" stroke="#C7A17A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
