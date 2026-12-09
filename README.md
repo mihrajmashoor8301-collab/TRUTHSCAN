@@ -168,6 +168,21 @@ streamlit run app.py
 
 ### Windows (Detailed)
 
+#### Windows Launchers
+
+The repository includes two launcher scripts for Windows:
+
+1. **** - Double-click to run (batch file)
+2. **** - Right-click and "Run with PowerShell" (recommended)
+
+Both scripts automatically:
+- Check Python and ffmpeg installation
+- Create virtual environment if needed
+- Install dependencies
+- Start TRUTHSCAN
+
+If launchers don't work, use the manual installation steps below.
+
 #### Method 1: Using Python Installer
 
 1. Download Python from [python.org](https://www.python.org/downloads/windows/)
