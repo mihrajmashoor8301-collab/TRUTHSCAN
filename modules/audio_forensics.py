@@ -1,10 +1,12 @@
 """
 Audio Forensics Module
 Handles waveform and spectrogram generation for audio files.
+Supports: WAV, MP3, OGG, FLAC, M4A, AAC, and more (via ffmpeg if available).
 """
 
 import os
 import tempfile
+import subprocess
 
 import numpy as np
 import matplotlib
@@ -14,22 +16,119 @@ import matplotlib.pyplot as plt
 from scipy.io import wavfile
 
 
+# Supported formats by extension
+SUPPORTED_EXTENSIONS = {
+    ".wav",
+    ".mp3",
+    ".ogg",
+    ".flac",
+    ".m4a",
+    ".aac",
+    ".wma",
+    ".opus",
+    ".aiff",
+    ".aif",
+}
+
+
+def get_ffmpeg_path():
+    """Check if ffmpeg is available."""
+    try:
+        result = subprocess.run(
+            ["ffmpeg", "-version"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return "ffmpeg"
+    except (FileNotFoundError, subprocess.SubprocessError):
+        return None
+
+
+def convert_to_wav(audio_bytes: bytes, input_ext: str, tmp_dir: str) -> tuple[str, int]:
+    """
+    Convert audio to WAV format using ffmpeg.
+    Returns (wav_path, sample_rate).
+    """
+    ffmpeg = get_ffmpeg_path()
+    if not ffmpeg:
+        raise RuntimeError(
+            "ffmpeg is not installed. Please install ffmpeg to support MP3, OGG, FLAC, and other audio formats.\n"
+            "On Ubuntu: sudo apt install ffmpeg\n"
+            "On macOS: brew install ffmpeg\n"
+            "On Windows: Download from https://ffmpeg.org/download.html"
+        )
+
+    # Create temp files
+    input_ext = input_ext.lower().lstrip(".")
+    in_path = os.path.join(tmp_dir, f"input.{input_ext}")
+    out_path = os.path.join(tmp_dir, "output.wav")
+
+    with open(in_path, "wb") as f:
+        f.write(audio_bytes)
+
+    # Convert to WAV (44100 Hz, 16-bit PCM)
+    cmd = [
+        ffmpeg,
+        "-i",
+        in_path,
+        "-ar",
+        "44100",
+        "-ac",
+        "1",
+        "-sample_fmt",
+        "s16",
+        "-y",
+        out_path,
+    ]
+
+    result = subprocess.run(cmd, capture_output=True, text=True)
+
+    if result.returncode != 0:
+        raise RuntimeError(f"ffmpeg conversion failed: {result.stderr}")
+
+    return out_path, 44100
+
+
 def load_audio(
-    audio_bytes: bytes, sample_rate_override: int = None
+    audio_bytes: bytes, filename: str = None, sample_rate_override: int = None
 ) -> tuple[np.ndarray, int]:
     """
     Load audio data from bytes.
     Returns (samples_array, sample_rate).
-    Handles WAV format primarily.
+    Supports WAV natively, and other formats via ffmpeg.
     """
+    tmp_dir = None
     tmp_path = None
-    try:
-        tmp_file = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
-        tmp_file.write(audio_bytes)
-        tmp_file.close()
-        tmp_path = tmp_file.name
 
-        rate, data = wavfile.read(tmp_path)
+    try:
+        # Determine file extension
+        if filename:
+            ext = os.path.splitext(filename)[1].lower()
+        else:
+            # Try to detect from content (simple heuristic)
+            ext = ".wav"  # Default
+
+        ext = ext.lower().lstrip(".")
+
+        # If WAV, use scipy directly
+        if ext == "wav":
+            tmp_file = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+            tmp_file.write(audio_bytes)
+            tmp_file.close()
+            tmp_path = tmp_file.name
+
+            rate, data = wavfile.read(tmp_path)
+
+        # Otherwise, use ffmpeg to convert
+        else:
+            tmp_dir = tempfile.mkdtemp()
+            tmp_path, rate = convert_to_wav(audio_bytes, ext, tmp_dir)
+
+            if not os.path.exists(tmp_path):
+                raise RuntimeError(f"Converted file not found: {tmp_path}")
+
+            rate, data = wavfile.read(tmp_path)
 
         # Normalize to float
         if data.dtype == np.int16:
@@ -51,10 +150,19 @@ def load_audio(
         return data, rate
 
     finally:
-        if tmp_path and os.path.exists(tmp_path):
+        # Cleanup
+        if tmp_path and os.path.exists(tmp_path) and tmp_dir is None:
             try:
                 os.unlink(tmp_path)
             except OSError:
+                pass
+
+        if tmp_dir and os.path.exists(tmp_dir):
+            try:
+                import shutil
+
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+            except Exception:
                 pass
 
 
@@ -75,7 +183,6 @@ def generate_spectrogram(samples: np.ndarray, sample_rate: int) -> plt.Figure:
     """Generate a spectrogram plot using STFT."""
     fig, ax = plt.subplots(figsize=(12, 4))
 
-    # Use scipy's spectrogram via matplotlib
     ax.specgram(
         samples,
         Fs=sample_rate,
@@ -128,7 +235,7 @@ def compare_audio(
     return {"observations": observations}
 
 
-def analyze_audio(audio_bytes: bytes) -> dict:
+def analyze_audio(audio_bytes: bytes, filename: str = None) -> dict:
     """
     Full audio forensics analysis.
 
@@ -139,13 +246,23 @@ def analyze_audio(audio_bytes: bytes) -> dict:
     - waveform_fig: matplotlib Figure
     - spectrogram_fig: matplotlib Figure
     - observations: list of observation strings
+    - format: detected format
     """
     observations = []
+    duration = 0
 
     try:
-        samples, sample_rate = load_audio(audio_bytes)
+        samples, sample_rate = load_audio(audio_bytes, filename)
         duration = len(samples) / sample_rate
 
+        # Detect format
+        if filename:
+            ext = os.path.splitext(filename)[1].lower().lstrip(".")
+            format_name = ext.upper()
+        else:
+            format_name = "WAV"
+
+        observations.append(f"Format: {format_name}")
         observations.append(f"Sample rate: {sample_rate} Hz")
         observations.append(f"Duration: {duration:.2f} seconds")
         observations.append(f"Samples: {len(samples)}")
@@ -167,7 +284,7 @@ def analyze_audio(audio_bytes: bytes) -> dict:
     return {
         "samples": samples,
         "sample_rate": sample_rate,
-        "duration": duration if "duration" in dir() else 0,
+        "duration": duration,
         "waveform_fig": waveform_fig,
         "spectrogram_fig": spectrogram_fig,
         "observations": observations,

@@ -15,13 +15,37 @@ Built by students at **MES College of Engineering, Kuttippuram** for the CLICK D
 
 ---
 
+## Audio Format Support
+
+The Audio Forensics module supports the following formats:
+
+| Format | Extension | Requirements |
+|--------|-----------|--------------|
+| WAV | .wav | None (native support) |
+| MP3 | .mp3 | ffmpeg required |
+| OGG | .ogg | ffmpeg required |
+| FLAC | .flac | ffmpeg required |
+| M4A | .m4a | ffmpeg required |
+| AAC | .aac | ffmpeg required |
+| WMA | .wma | ffmpeg required |
+| Opus | .opus | ffmpeg required |
+| AIFF | .aiff | ffmpeg required |
+
+**Installing ffmpeg:**
+
+- **Ubuntu/Debian:** `sudo apt install ffmpeg`
+- **macOS:** `brew install ffmpeg`
+- **Windows:** Download from [ffmpeg.org](https://ffmpeg.org/download.html)
+
+---
+
 ## Tech Stack
 
 | Component | Technology |
 |-----------|------------|
 | Frontend | Streamlit |
 | Image Processing | Pillow, OpenCV |
-| Audio Processing | SciPy, Matplotlib |
+| Audio Processing | SciPy, Matplotlib, ffmpeg |
 | Numerical Computing | NumPy |
 | PDF Generation | ReportLab |
 | Theme | Warm Paper & Terracotta design system |
@@ -34,6 +58,7 @@ Built by students at **MES College of Engineering, Kuttippuram** for the CLICK D
 
 - **Python 3.9+** (Python 3.14 recommended)
 - **pip** (Python package installer)
+- **ffmpeg** (for MP3, OGG, FLAC, M4A, and other audio formats)
 
 ### Installation
 
@@ -63,9 +88,14 @@ The app will open in your browser at `http://localhost:8501`.
    - Check "Add Python to PATH" during installation
    - Version 3.9+ is required
 
-2. **Open Command Prompt or PowerShell**
+2. **Install ffmpeg** (for audio format support)
+   - Download from [ffmpeg.org](https://ffmpeg.org/download.html)
+   - Or use: `winget install ffmpeg`
+   - Or use Chocolatey: `choco install ffmpeg`
 
-3. **Clone and setup:**
+3. **Open Command Prompt or PowerShell**
+
+4. **Clone and setup:**
 ```powershell
 # Clone the repository
 git clone https://github.com/mihrajmashoor8301-collab/TRUTHSCAN.git
@@ -84,7 +114,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-4. **Browser opens automatically** at `http://localhost:8501`
+5. **Browser opens automatically** at `http://localhost:8501`
 
    If it doesn't open, manually visit: `http://localhost:8501`
 
@@ -98,8 +128,8 @@ streamlit run app.py
 # Update package list
 sudo apt update
 
-# Install Python and pip if not present
-sudo apt install python3 python3-pip python3-venv
+# Install Python, pip, and ffmpeg
+sudo apt install python3 python3-pip python3-venv ffmpeg
 
 # Clone repository
 git clone https://github.com/mihrajmashoor8301-collab/TRUTHSCAN.git
@@ -122,8 +152,8 @@ streamlit run app.py
 # Install Homebrew if not present
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# Install Python
-brew install python
+# Install Python and ffmpeg
+brew install python ffmpeg
 
 # Clone and setup
 git clone https://github.com/mihrajmashoor8301-collab/TRUTHSCAN.git
@@ -150,7 +180,24 @@ streamlit run app.py
 2. Search for "Python 3.12" or "Python 3.11"
 3. Install
 
-#### After Python Installation
+#### Installing ffmpeg on Windows
+
+**Option A: Using winget (Recommended)**
+```powershell
+winget install ffmpeg
+```
+
+**Option B: Using Chocolatey**
+```powershell
+choco install ffmpeg
+```
+
+**Option C: Manual Download**
+1. Visit [ffmpeg.org/download.html](https://ffmpeg.org/download.html)
+2. Download the Windows build
+3. Extract and add the `bin` folder to your PATH
+
+#### After Python and ffmpeg Installation
 
 ```powershell
 # Open PowerShell or Command Prompt
@@ -160,6 +207,9 @@ python --version
 
 # Verify pip
 pip --version
+
+# Verify ffmpeg
+ffmpeg -version
 
 # Clone repository
 git clone https://github.com/mihrajmashoor8301-collab/TRUTHSCAN.git
@@ -186,6 +236,7 @@ streamlit run app.py
 - If `python` command not found: Reinstall Python with "Add to PATH" checked
 - If `Activate.ps1` is blocked: Run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
 - If `git` command not found: Install [Git for Windows](https://gitforwindows.org/)
+- If `ffmpeg` command not found: Install ffmpeg and add it to your PATH
 
 ---
 
@@ -284,7 +335,7 @@ TRUTHSCAN/
 |--------|-------------|
 | Image Forensics | Hash, metadata, ELA analysis |
 | Video Forensics | Frame extraction, diff metrics |
-| Audio Forensics | Waveform, spectrogram |
+| Audio Forensics | Waveform, spectrogram, multi-format support |
 | Evidence Report | PDF export of all results |
 
 ---
@@ -310,6 +361,11 @@ TRUTHSCAN/
 **OpenCV import error**
 - On Linux: `sudo apt install libgl1-mesa-glx libglib2.0-0`
 - On Windows: Usually works out of the box
+
+**"ffmpeg: command not found" or audio upload fails**
+- Install ffmpeg (see installation instructions above)
+- Ensure ffmpeg is in your system PATH
+- WAV files work without ffmpeg
 
 ---
 
@@ -340,6 +396,7 @@ streamlit run app.py
 - Forensic analysis results are **indicative, not conclusive**
 - Not a substitute for professional forensic investigation
 - Audio/video analysis cannot definitively detect AI-generated content
+- Non-WAV audio formats require ffmpeg to be installed
 
 ---
 
@@ -365,5 +422,6 @@ For issues or questions:
 
 ---
 
-**Version:** 1.0.0  
-**Last Updated:** December 2026
+**Version:** 1.1.0  
+**Last Updated:** December 2026  
+**New in 1.1.0:** Multi-format audio support (MP3, OGG, FLAC, M4A, AAC, and more)

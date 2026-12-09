@@ -335,8 +335,8 @@ elif page == "Audio Forensics":
     )
 
     uploaded = st.file_uploader(
-        "Upload Audio (WAV)",
-        type=["wav"],
+        "Upload Audio (WAV, MP3, OGG, FLAC, M4A, AAC, etc.)",
+        type=["wav", "mp3", "ogg", "flac", "m4a", "aac", "wma", "opus", "aiff", "aif"],
         key="audio_uploader",
     )
 
@@ -351,7 +351,7 @@ elif page == "Audio Forensics":
         st.divider()
 
         try:
-            results = analyze_audio(audio_bytes)
+            results = analyze_audio(audio_bytes, uploaded.name)
 
             st.subheader("Waveform")
             st.pyplot(results["waveform_fig"])
