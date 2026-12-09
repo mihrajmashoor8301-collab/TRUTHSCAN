@@ -172,8 +172,8 @@ streamlit run app.py
 
 The repository includes two launcher scripts for Windows:
 
-1. **** - Double-click to run (batch file)
-2. **** - Right-click and "Run with PowerShell" (recommended)
+1. **`run_windows.bat`** - Double-click to run (batch file)
+2. **`run_windows.ps1`** - Right-click and "Run with PowerShell" (recommended)
 
 Both scripts automatically:
 - Check Python and ffmpeg installation
